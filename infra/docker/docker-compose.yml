@@ -38,6 +38,7 @@ services:
       MINIO_SECRET_KEY: minio123
       MINIO_BUCKET: aia-documents
       MINIO_USE_SSL: "false"
+      INGESTION_QUEUE_NAME: document-ingestion
     ports:
       - "3000:3000"
     depends_on:

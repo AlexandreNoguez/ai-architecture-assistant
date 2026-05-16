@@ -6,6 +6,7 @@ RUN corepack enable
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json .npmrc ./
 COPY apps/api/package.json apps/api/package.json
+COPY apps/api/prisma apps/api/prisma
 COPY apps/web/package.json apps/web/package.json
 COPY apps/ingestion-worker/package.json apps/ingestion-worker/package.json
 COPY apps/agent-worker/package.json apps/agent-worker/package.json
@@ -21,8 +22,9 @@ RUN pnpm install --frozen-lockfile
 
 COPY . .
 
+RUN pnpm --filter @aia/api prisma:generate
 RUN pnpm --filter @aia/api build
 
 EXPOSE 3000
 
-CMD ["pnpm", "--filter", "@aia/api", "start"]
+CMD ["sh", "-c", "pnpm --filter @aia/api prisma:migrate:deploy && pnpm --filter @aia/api start"]

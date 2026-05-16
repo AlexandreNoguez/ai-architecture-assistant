@@ -57,4 +57,8 @@ export class EnvService {
   get minioUseSsl(): boolean {
     return this.config.MINIO_USE_SSL;
   }
+
+  get ingestionQueueName(): string {
+    return this.config.INGESTION_QUEUE_NAME;
+  }
 }

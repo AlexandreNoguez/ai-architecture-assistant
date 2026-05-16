@@ -9,14 +9,18 @@
     "start": "node dist/main.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "tsc -p tsconfig.json --noEmit",
-    "prisma:generate": "DATABASE_URL=postgresql://aia:aia@postgres:5432/aia prisma generate",
-    "prisma:validate": "DATABASE_URL=postgresql://aia:aia@postgres:5432/aia prisma validate"
+    "prisma:generate": "DATABASE_URL=postgresql://aia:aia@postgres:5432/aia prisma generate --schema prisma/schema.prisma",
+    "prisma:validate": "DATABASE_URL=postgresql://aia:aia@postgres:5432/aia prisma validate --schema prisma/schema.prisma",
+    "prisma:migrate:deploy": "prisma migrate deploy --schema prisma/schema.prisma",
+    "prisma:migrate:dev": "DATABASE_URL=postgresql://aia:aia@localhost:5432/aia prisma migrate dev --schema prisma/schema.prisma"
   },
   "dependencies": {
     "@nestjs/common": "^10.4.15",
     "@nestjs/core": "^10.4.15",
     "@nestjs/platform-express": "^10.4.15",
+    "@prisma/client": "^6.19.3",
     "@qdrant/js-client-rest": "^1.13.0",
+    "bullmq": "^5.64.1",
     "ioredis": "^5.4.2",
     "minio": "^8.0.3",
     "pg": "^8.13.1",
@@ -26,7 +30,9 @@
   },
   "devDependencies": {
     "@types/pg": "^8.11.10",
-    "prisma": "^6.1.0",
+    "@types/express": "^5.0.5",
+    "@types/multer": "^2.0.0",
+    "prisma": "^6.19.3",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   }
