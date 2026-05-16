@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@aia/shared": ["packages/shared/src"],
+      "@aia/ai-core": ["packages/ai-core/src"],
+      "@aia/rag-core": ["packages/rag-core/src"],
+      "@aia/agent-core": ["packages/agent-core/src"],
+      "@aia/evaluation-core": ["packages/evaluation-core/src"],
+      "@aia/observability": ["packages/observability/src"]
+    }
+  }
+}
